@@ -19,7 +19,7 @@
       margin-bottom: 20px;
       color: #0080ff;
     }
-    img, video {
+    img {
       width: 100%;
       height: auto;
       border-radius: 12px;
@@ -27,11 +27,57 @@
       display: block;
       box-shadow: 0 4px 12px rgba(0, 128, 255, 0.2);
     }
+    .video-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 128, 255, 0.2);
+    }
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000000;
+    }
+    #playAudioBtn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      border: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <h1>Forza Napoli Sempre!</h1>
   <img src="foto.jpg" alt="Immagine">
-  <video src="video.mp4" controls playsinline autoplay muted loop preload="metadata"></video>
+
+  <div class="video-box">
+    <video id="vid" src="video.mp4" playsinline preload="metadata"></video>
+    <button id="playAudioBtn" type="button">🔊 Tocca per avviare con audio</button>
+  </div>
+
+  <script>
+    const vid = document.getElementById('vid');
+    const btn = document.getElementById('playAudioBtn');
+
+    btn.addEventListener('click', async () => {
+      vid.muted = false;
+      vid.volume = 1.0;
+      btn.style.display = 'none';
+      vid.controls = true;
+      try {
+        await vid.play();
+      } catch (e) {
+        vid.controls = true;
+      }
+    });
+  </script>
 </body>
 </html>
